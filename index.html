@@ -6,13 +6,20 @@
     <title>Engaged Learning Resources | UMSI</title>
     <link rel="stylesheet" href="css/html5reset.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 
 </head>
 <body>
 
     <header>
-  <a href = "#main">Skip to Main Content</a>
-        <img src="images/UMSI_signature_vertical_informal_solidblue.jpg" alt="UMSI Logo">
+  <a href="#main" class="skip-link">Skip to Main Content</a>
+        <a href="index.html" class="brand">
+            <img src="images/umsi-logo.jpg" alt="">
+            <span class="brand-text">
+                <span class="brand-name1">School of Information</span>
+                <span class="brand-name2">University of Michigan</span>
+            </span>
+        </a>
         <nav>
             <ul>
                 <li><a href = "index.html" class="current">Home</a></li>
@@ -21,37 +28,41 @@
                 <li><a href = "wrap.html">Wrap-Up, Impact & Next Steps</a></li>
             </ul>
         </nav>
-    <h1>Welcome to the UMSI Engaged Learning Office</h1>
 
     </header>
     <main id="main">
-    <section>
-      <h2>Build Skills. Work with Partners. Have an Impact.</h2>
-      <p>
-       The UMSI Engaged Learning Office connects students with opportunities to apply classroom knowledge to real challenges. Use this site to prepare for your experience, manage your work, and reflect on what you learned.
-      </p>
 
+    <section class="split hero hero-home">
+      <h1>Welcome to the UMSI Engaged Learning Office</h1>
+      <div>
+        <h2>Build Skills. Work with Partners. Have an Impact.</h2>
+        <p>
+         The UMSI Engaged Learning Office connects students with opportunities to apply classroom knowledge to real challenges. Use this site to prepare for your experience, manage your work, and reflect on what you learned.
+        </p>
+      </div>
       <iframe width="560" height="315" src="https://www.youtube.com/embed/81ZO9RfIJEQ?si=tBp82YWZMl1u7CVS" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
          <!-- Note: this iframe might cause an Axe ARIA error - that's not on you that's on YouTube! -->
     </section>
 
-<section>
-    <h2>Why Use This Resource?</h2>
-
-    <p>Real-world projects rarely follow a perfect plan. This site helps you find the right guidance when you need it, so you can spend less time searching for materials and more time learning, collaborating, and moving your project forward.
-    </p>
-        <img src="images/UMSI_CampusFall_UMSIBackpack_02.jpg" alt="A student wears a UMSI backpack in fall on the drag.">
-    <ul>
-        <li><strong>Follow a clear process:</strong> Move from preparation and project launch through active work, reflection, and responsible closeout.</li>
-        <li><strong>Find practical support:</strong> Access relevant templates, checklists, examples, and how-to guidance for common project needs.</li>
-        <li><strong>Build professional skills:</strong> Strengthen your communication, teamwork, project management, and ethical decision-making.</li>
-        <li><strong>Turn experience into evidence:</strong> Identify what you learned and communicate your impact in resumes, portfolios, and interviews.</li>
-    </ul>
+<section class="split">
+    <div>
+      <h2>Why Use This Resource?</h2>
+      <p>Real-world projects rarely follow a perfect plan. This site helps you find the right guidance when you need it, so you can spend less time searching for materials and more time learning, collaborating, and moving your project forward.
+      </p>
+      <ul>
+          <li><strong>Follow a clear process:</strong> Move from preparation and project launch through active work, reflection, and responsible closeout.</li>
+          <li><strong>Find practical support:</strong> Access relevant templates, checklists, examples, and how-to guidance for common project needs.</li>
+          <li><strong>Build professional skills:</strong> Strengthen your communication, teamwork, project management, and ethical decision-making.</li>
+          <li><strong>Turn experience into evidence:</strong> Identify what you learned and communicate your impact in resumes, portfolios, and interviews.</li>
+      </ul>
+    </div>
+        <img src="images/campus-fall-backpack.jpg" alt="A student wears a UMSI backpack in fall on the drag.">
 </section>
 
- <section>
+ <section class="tinted">
     <h2>Guidance for Every Stage</h2>
     <p>Engaged learning projects can change as new needs, constraints, and insights emerge. Find guidance for the stage of work you are navigating <strong>now.</strong></p>
+    <div class="card-grid thirds stage-cards">
     <article>
       <h3>Start Here</h3>
       <p>Set learning goals, understand the project context, examine your assumptions, define team roles, and establish a strong relationship with your partner.</p>
@@ -69,11 +80,13 @@
       <p>Complete a responsible handoff, evaluate your impact, reflect on your growth, and translate your work into resume, portfolio, and interview content.</p>
       <a href="wrap.html">Plan your next steps</a>
     </article>
+    </div>
   </section>
 
-   <section>
+   <section class="tinted">
     <h2>Featured Programs</h2>
     <p>Explore opportunities to collaborate with organizations, communities, student teams, and partners in Michigan and beyond.</p>
+    <div class="card-grid thirds program-cards">
     <article>
     <h3><a href="https://mcompass.umich.edu/_portal/tds-program-brochure?programid=12810" target="_blank">AI Clinic Project Experience</a></h3>
     <p>Work with a team on an applied artificial intelligence project for a partner organization.</p>
@@ -101,15 +114,16 @@
 
     <article>
       <h3><a href="https://www.si.umich.edu/student-life/study-abroad" target="_blank">Study Abroad</a></h3>
-      <p>Build intercultural awareness and apply your learning in an international setting. </p>
+      <p>Build intercultural awareness and apply your learning in an international setting.</p>
     </article>
+    </div>
    </section>
-  <section>
+  <section class="text-pair">
     <h2>About the Engaged Learning Office</h2>
     <p>The Engaged Learning Office works with partners across industries and sectors, from technology companies to grassroots nonprofits and cultural heritage institutions, to provide project-based opportunities for UMSI students.</p>
     <p>Its mission is to facilitate transformational engaged learning experiences and enable innovative, sustainable, and mutually beneficial information solutions for local and global communities.</p>
   </section>
-  <aside>
+  <aside class="band-home">
     <h2>Stay Connected with ELO</h2>
     <p>Get updates about ELO programs, workshops, events, and opportunities through the weekly newsletter.</p>
     <div>
@@ -123,11 +137,22 @@
         UMGPT. (2026). UMGPT ( GPT-5.6 Sol September 7th version) [Large language model]. -->
     </main>
     <footer>
-        <p>University of Michigan School of Information | <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office </a></p>
+      <img src="images/umsi-logo.jpg" alt="" class="footer-logo">
       <address>
+        <strong>School of Information</strong>
+        <strong>University of Michigan</strong>
         <a href="mailto:umsi.engagement@umich.edu">umsi.engagement@umich.edu</a>
       </address>
-      <p>&copy; 2026 Regents of the University of Michigan</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prep.html">Preparing &amp; Starting Your Experience</a></li>
+        <li><a href="during.html">During Your Experience</a></li>
+        <li><a href="wrap.html">Wrap-Up, Impact &amp; Next Steps</a></li>
+      </ul>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Regents of the University of Michigan</p>
+        <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office</a>
+      </div>
     </footer>
 </body>
 </html>

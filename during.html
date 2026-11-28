@@ -6,13 +6,20 @@
     <title>During Your Experience | UMSI</title>
     <link rel="stylesheet" href="css/html5reset.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
     <header>
 
-  <a href = "#main">Skip to Main Content</a>
-        <img src="images/UMSI_signature_vertical_informal_solidblue.jpg" alt="UMSI Logo">
+  <a href="#main" class="skip-link">Skip to Main Content</a>
+        <a href="index.html" class="brand">
+            <img src="images/umsi-logo.jpg" alt="">
+            <span class="brand-text">
+                <span class="brand-name1">School of Information</span>
+                <span class="brand-name2">University of Michigan</span>
+            </span>
+        </a>
         <nav>
             <ul>
                 <li><a href = "index.html">Home</a></li>
@@ -21,35 +28,41 @@
                 <li><a href = "wrap.html">Wrap-Up, Impact & Next Steps</a></li>
             </ul>
         </nav>
-    <h1>During the Experience!</h1>
   </header>
 <main id="main">
-  
-<section>
+
+<section class="hero hero-during">
+  <h1>During the Experience!</h1>
   <h2>Navigating Your Active Project</h2>
   <p>Master the art of adaptive project management, human-centered fieldwork, and constructive feedback as you execute your project in real time.</p>
 </section>
 
-<section>
+<section class="text-pair">
   <h2>The Value of Navigating Friction & Active Execution</h2>
   <p>The middle of an engaged learning project is where real growth happens—and where real challenges surface. Real-world projects rarely follow a straight line. Requirements shift, team dynamics evolve, clients face unexpected internal constraints, and research data yields surprising results.</p>
   <p>The true value of this phase lies in developing resilience, adaptability, and ethical agility. Learning to manage "scope creep," navigate mid-project feedback, and re-align technical decisions with human needs are the exact experiences that distinguish top UMSI graduates. When you view friction not as a barrier, but as a natural part of the applied learning process, you develop the strategic problem-solving skills needed in modern information careers.</p>
 </section>
 
-<section>
+<section class="tinted">
   <h2>Phase 3: Managing & Executing in the Field</h2>
   <p>Conducting research, tracking progress, and maintaining clear communication with project sponsors.</p>
-  <article>
-    <h3>Focus & Objectives</h3>
-    <ol>
-        <li><strong>Fieldwork & Research Methods:</strong> Apply human-centered design tools to observe contexts and extract insights.</li>
-        <li><strong>Sponsor & Client Updates:</strong> Maintain transparency with regular progress reporting.</li>
-        <li><strong>Feedback Loops:</strong> Gather, evaluate, and integrate constructive feedback mid-project.</li>
-    </ol>
-    <img src="images/UMSI_Detroit_CUTgroup_02.jpg" alt="Students laugh and work on laptops at a long table while a facilitator stands and listens.">
+  <article class="split">
+    <div>
+      <h3>Focus &amp; Objectives</h3>
+      <ol>
+          <li><strong>Fieldwork & Research Methods:</strong> Apply human-centered design tools to observe contexts and extract insights.</li>
+          <li><strong>Sponsor & Client Updates:</strong> Maintain transparency with regular progress reporting.</li>
+          <li><strong>Feedback Loops:</strong> Gather, evaluate, and integrate constructive feedback mid-project.</li>
+      </ol>
+    </div>
+    <img src="images/detroit-team-worksession.jpg" alt="Students laugh and work on laptops at a long table while a facilitator stands and listens.">
   </article>
 
-  <article>
+<!-- Resource table built with table, thead, tbody, tr, th and td.
+     Reference: W3Schools, "HTML Tables", https://www.w3schools.com/html/html_tables.asp
+     and MDN, "HTML table basics", https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics -->
+
+  <article class="featured">
     <h3>Featured Resources & Handouts</h3>
   <table>
     <thead>
@@ -100,20 +113,34 @@
   </article>
 </section>
 
-<section>
+<section class="cta band-during">
   <h2>What's Next</h2>
   <p>Once your fieldwork is done and your deliverables are taking shape, you're ready to close out your project. Head to <a href="wrap.html">Wrap-Up, Impact &amp; Next Steps</a> to learn how to hand off your work responsibly, evaluate your impact, and turn your experience into resume and portfolio material. Need to revisit your team agreements or project scope? Go back to <a href="prep.html">Preparing &amp; Starting Your Experience</a>.</p>
+  <div>
+    <a href="wrap.html">Continue to Wrap-Up &amp; Next Steps</a>
+  </div>
   <!-- What's Next content written with help from Claude. Claude. (2026). Claude (Opus 5, September 13th version) [Large language model]. -->
 </section>
 
 <!-- Content taken from the ELO Content google doc-->
 </main>
 <footer>
-        <p>University of Michigan School of Information | <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office </a></p>
+      <img src="images/umsi-logo.jpg" alt="" class="footer-logo">
       <address>
+        <strong>School of Information</strong>
+        <strong>University of Michigan</strong>
         <a href="mailto:umsi.engagement@umich.edu">umsi.engagement@umich.edu</a>
       </address>
-      <p>&copy; 2026 Regents of the University of Michigan</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prep.html">Preparing &amp; Starting Your Experience</a></li>
+        <li><a href="during.html">During Your Experience</a></li>
+        <li><a href="wrap.html">Wrap-Up, Impact &amp; Next Steps</a></li>
+      </ul>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Regents of the University of Michigan</p>
+        <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office</a>
+      </div>
     </footer>
     
 </body>

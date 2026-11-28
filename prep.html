@@ -6,13 +6,20 @@
     <title>Preparing &amp; Starting Your Experience | UMSI</title>
     <link rel="stylesheet" href="css/html5reset.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
     <header>
 
-  <a href = "#main">Skip to Main Content</a>
-        <img src="images/UMSI_signature_vertical_informal_solidblue.jpg" alt="UMSI Logo">
+  <a href="#main" class="skip-link">Skip to Main Content</a>
+        <a href="index.html" class="brand">
+            <img src="images/umsi-logo.jpg" alt="">
+            <span class="brand-text">
+                <span class="brand-name1">School of Information</span>
+                <span class="brand-name2">University of Michigan</span>
+            </span>
+        </a>
         <nav>
             <ul>
                 <li><a href = "index.html">Home</a></li>
@@ -21,26 +28,28 @@
                 <li><a href = "wrap.html">Wrap-Up, Impact & Next Steps</a></li>
             </ul>
         </nav>
-    <h1>Preparing & Starting on Your Journey!</h1>
   </header>
 <main id="main">
-  
-<section>
+
+<section class="hero hero-prep">
+  <h1>Preparing & Starting on Your Journey!</h1>
   <h2>Launch Your Engaged Learning Journey</h2>
   <p>Transform your academic knowledge into real-world impact. Use this guide to understand your project context, evaluate team readiness, establish expectations, and begin a productive partnership.</p>
 </section>
 
-<section>
-  <h2>Why the Work Starts Before the Project</h2>
-  <p>Engaged learning at UMSI is fundamentally different from traditional classroom assignments. You are stepping out of controlled environments and into complex, unscripted ecosystems where technical solutions intersect with human lives, organizational cultures, and real community needs.</p>
-  <p>The initial phase of a project is rarely about jumping straight into execution—it is about building the foundation for ethical, sustainable engagement. Taking time to reflect on your own positionality, audit your team’s collective skills, and listen deeply to your partner’s goals prevents project failure down the line. When you ground your project in mutual respect, clear boundaries, and honest communication from Day 1, you transform a simple class deliverable into a reciprocal partnership that creates authentic value for everyone involved.</p>
-  <img src="images/UMSI_ASB2026CIRCAPintig_40.jpg" alt="A museum staff member in blue gloves shows students a tray of beaded objects in a storage room.">
-
+<section class="split">
+  <div>
+    <h2>Why the Work Starts Before the Project</h2>
+    <p>Engaged learning at UMSI is fundamentally different from traditional classroom assignments. You are stepping out of controlled environments and into complex, unscripted ecosystems where technical solutions intersect with human lives, organizational cultures, and real community needs.</p>
+    <p>The initial phase of a project is rarely about jumping straight into execution—it is about building the foundation for ethical, sustainable engagement. Taking time to reflect on your own positionality, audit your team’s collective skills, and listen deeply to your partner’s goals prevents project failure down the line. When you ground your project in mutual respect, clear boundaries, and honest communication from Day 1, you transform a simple class deliverable into a reciprocal partnership that creates authentic value for everyone involved.</p>
+  </div>
+  <img src="images/asb-museum-collection.jpg" alt="A museum staff member in blue gloves shows students a tray of beaded objects in a storage room.">
 </section>
 
-<section>
+<section class="tinted">
   <h2>Phase 1: Preparing for the Experience</h2>
   <p>Before creating a solution, take time to understand the context, evaluate your team's readiness, and identify what you still need to learn.</p>
+  <div class="card-grid">
   <article>
     <h3>Approach the Work as a Collaborative Learner</h3>
     <p>Before writing code, sketching wireframes, or analyzing data, consider how your identity and previous experiences influence the way you understand the project.</p>
@@ -74,19 +83,55 @@
 
   <article>
     <h3>Recommended Preparation Process</h3>
-    <ol>
-      <li><strong>Reflect on your position:</strong> Identify the experiences, identities, assumptions, and areas of privilege that may shape your approach.</li>
-      <li><strong>Learn about the context:</strong> Research the organization, community, project history, affected stakeholders, and broader social conditions.</li>
-      <li><strong>Set learning goals:</strong> Record the technical, professional, interpersonal, and ethical skills you want to develop.</li>
-      <li><strong>Review team capacity:</strong> Compare the team's skills and availability with the likely needs of the project. </li>
-      <li><strong>Identify open questions:</strong> Write down what your team needs to learn from the partner before confirming the project's scope, methods, or deliverables.
-      </li>
-    </ol>
+    <p>Check off each step as your team finishes it. Your progress is saved in this browser, so you can come back and pick up where you left off.</p>
+    <form class="checklist" data-storage-key="elo-prep-process">
+      <fieldset>
+        <legend>Preparation steps</legend>
+        <ol class="checklist-items">
+          <li>
+            <label>
+              <input type="checkbox" name="prep-process-step" value="reflect">
+              <span><strong>Reflect on your position:</strong> Identify the experiences, identities, assumptions, and areas of privilege that may shape your approach.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="prep-process-step" value="context">
+              <span><strong>Learn about the context:</strong> Research the organization, community, project history, affected stakeholders, and broader social conditions.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="prep-process-step" value="goals">
+              <span><strong>Set learning goals:</strong> Record the technical, professional, interpersonal, and ethical skills you want to develop.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="prep-process-step" value="capacity">
+              <span><strong>Review team capacity:</strong> Compare the team's skills and availability with the likely needs of the project.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="prep-process-step" value="questions">
+              <span><strong>Identify open questions:</strong> Write down what your team needs to learn from the partner before confirming the project's scope, methods, or deliverables.</span>
+            </label>
+          </li>
+        </ol>
+      </fieldset>
+      <div class="checklist-progress" hidden>
+        <label for="prep-process-progress">Your progress</label>
+        <progress id="prep-process-progress" max="5" value="0">0 of 5</progress>
+        <output class="checklist-status">0 of 5 steps complete</output>
+      </div>
+      <button type="button" class="checklist-reset" hidden>Clear checklist</button>
+    </form>
   </article>
 
-  <article>
+  <article class="featured">
     <h3>Featured Preparation Resources</h3>
-    <ul>
+    <ul class="resource-list">
       <li><a href="https://sites.lsa.umich.edu/equitable-teaching/social-identity-snapshot" target="_blank">Social Identity Snapshot</a>: Diagnostic tool to reflect on self-awareness and positionality before entering community contexts.</li>
       <li><a href="https://docs.google.com/document/d/1Qt9YeStVwDHjwJhOLAz42JSNQR2lFMurdUtxtdrGkuc/edit?tab=t.0#heading=h.ch0bvccjkrzn" target="_blank">"Check Yourself" Community Engagement Checklist</a>: Quick audit for personal assumptions and ethical readiness.</li>
       <li><a href="https://drive.google.com/file/d/1zc1RNlrDxV51-muOERdDTnINQcquJpOA/view?usp=sharing" target="_blank">IAP2 Spectrum of Public Participation</a>: Framework for understanding levels of community involvement and decision-making power.</li>
@@ -96,20 +141,24 @@
       <li><a href="https://docs.google.com/document/d/1twc-7TYWmb_PNrOBiDI1NuJqJAuhluTICr22GRd_NLc/edit?usp=drive_link" target="_blank">Project Management Worksheet</a>: Guidance on clarifying the project scope and objectives, team roles, and timeline. This worksheet can be used by the project team and shared with the client.</li>
     </ul>
   </article>
+  </div>
 </section>
-<section>
+<section class="tinted">
   <h2>Phase 2: Starting the Experience</h2>
   <p>Establishing professional communication, conducting initial meetings, and finalizing partnership agreements.</p>
-  <article>
-    <h3>The Value of Starting Well</h3>
-    <p>First impressions shape the trajectory of a partnership. The starting phase is where abstract project ideas turn into structured, professional commitments. By establishing clear team contracts, co-creating agendas, and aligning on project scope early, you build psychological safety within your team and trust with your client. Learning how to navigate early ambiguity is one of the most valuable professional capabilities you will gain at UMSI.</p>
-    <p>You won't have every answer in your first few conversations — and you're not expected to. What matters is showing up prepared: communicating clearly, listening for what your partner actually needs, and writing down what everyone agrees to. The habits you build in this phase carry through the rest of the project.</p>
-    <img src="images/UMSI_DearbornCutGroup_110722_04.jpg" alt="A person in a maroon hijab types their name into a check-in form on a tablet.">
+  <div class="card-grid">
+  <article class="split full-width">
+    <div>
+      <h3>The Value of Starting Well</h3>
+      <p>First impressions shape the trajectory of a partnership. The starting phase is where abstract project ideas turn into structured, professional commitments. By establishing clear team contracts, co-creating agendas, and aligning on project scope early, you build psychological safety within your team and trust with your client. Learning how to navigate early ambiguity is one of the most valuable professional capabilities you will gain at UMSI.</p>
+      <p>You won't have every answer in your first few conversations — and you're not expected to. What matters is showing up prepared: communicating clearly, listening for what your partner actually needs, and writing down what everyone agrees to. The habits you build in this phase carry through the rest of the project.</p>
+    </div>
+    <img src="images/dearborn-check-in.jpg" alt="A person in a maroon hijab types their name into a check-in form on a tablet.">
   </article>
 
-  <article>
+  <article class="full-width">
     <h3>Focus &amp; Objectives</h3>
-    <ol>
+    <ol class="steps">
       <li>
         <h4>Partner Communication</h4>
         <p><strong>Draft clear, professional outreach to launch working relationships.</strong></p>
@@ -144,19 +193,77 @@
   </article>
 
   <article>
-    <h3>What's Next</h3>
-    <p>Once your team has made contact, run a kickoff meeting, and put your agreements in writing, you're ready to move into active project work. Head to <a href="during.html">During the Experience</a> to learn how to manage fieldwork, track progress, and navigate feedback as your project unfolds.</p>
+    <h3>Kickoff Checklist</h3>
+    <p>Use this list to confirm your project is off to a strong start. Your progress is saved in this browser.</p>
+    <form class="checklist" data-storage-key="elo-kickoff">
+      <fieldset>
+        <legend>Kickoff steps</legend>
+        <ol class="checklist-items">
+          <li>
+            <label>
+              <input type="checkbox" name="kickoff-step" value="email">
+              <span><strong>Send your first email:</strong> Introduce your team and ask for a kickoff meeting time.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="kickoff-step" value="agenda">
+              <span><strong>Share a kickoff agenda:</strong> Send questions and topics to your partner before the meeting.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="kickoff-step" value="meeting">
+              <span><strong>Hold the kickoff meeting:</strong> Assign a note-taker and agree on next steps and owners.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" name="kickoff-step" value="agreement">
+              <span><strong>Put it in writing:</strong> Record team commitments and project scope, and share them with your partner.</span>
+            </label>
+          </li>
+        </ol>
+      </fieldset>
+      <div class="checklist-progress" hidden>
+        <label for="kickoff-progress">Your progress</label>
+        <progress id="kickoff-progress" max="4" value="0">0 of 4</progress>
+        <output class="checklist-status">0 of 4 steps complete</output>
+      </div>
+      <button type="button" class="checklist-reset" hidden>Clear checklist</button>
+    </form>
   </article>
+
+  </div>
   <!-- Phase 2 content generated using Claude Sonnet 5, based on the ELO Content document. Claude. (2026). Claude (Sonnet 5, September 13th version) [Large language model]. -->
+</section>
+
+<section class="cta band-prep">
+  <h2>What's Next</h2>
+  <p>Once your team has made contact, run a kickoff meeting, and put your agreements in writing, you're ready to move into active project work. Head to <a href="during.html">During the Experience</a> to learn how to manage fieldwork, track progress, and navigate feedback as your project unfolds.</p>
+  <div>
+    <a href="during.html">Continue to During Your Experience</a>
+  </div>
 </section>
 <!-- Content taken & modified from UMGPT with the prompt, "for the same content write me some intro content and resources for a prep page using the ELO content below" - this was after I had asked for content for the home page. " UMGPT. (2026). UMGPT ( GPT-5.6 Sol September 7th version) [Large language model]. -->
 </main>
 <footer>
-        <p>University of Michigan School of Information | <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office </a></p>
+      <img src="images/umsi-logo.jpg" alt="" class="footer-logo">
       <address>
+        <strong>School of Information</strong>
+        <strong>University of Michigan</strong>
         <a href="mailto:umsi.engagement@umich.edu">umsi.engagement@umich.edu</a>
       </address>
-      <p>&copy; 2026 Regents of the University of Michigan</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prep.html">Preparing &amp; Starting Your Experience</a></li>
+        <li><a href="during.html">During Your Experience</a></li>
+        <li><a href="wrap.html">Wrap-Up, Impact &amp; Next Steps</a></li>
+      </ul>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Regents of the University of Michigan</p>
+        <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office" target="_blank">Engaged Learning Office</a>
+      </div>
     </footer>
     
 </body>

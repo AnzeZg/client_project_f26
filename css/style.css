@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap");
 
-/* style.css - UMSI Engaged Learning Office client project (mobile view)
+/* style.css - UMSI Engaged Learning Office client project
+   Mobile-first: the default styles are for phones; tablet (48rem) and desktop (64rem)
+   styles are added at the bottom with min-width media queries.
 
    References & citations:
    - Colors: U-M Brand & Visual Identity, https://brand.umich.edu/design-resources/colors/
@@ -10,7 +12,11 @@
        Montserrat (headings) and Atkinson Hyperlegible (body), loaded from Google Fonts
    - Skip link: W3Schools "How TO - Skip Link", https://www.w3schools.com/howto/howto_css_skip_link.asp
    - Reduced motion: "An Introduction to the Reduced Motion Media Query" (course reading)
-   - Written with help from Claude. Claude. (2026). Claude (Opus 5.5, October 18th version) [Large language model]. Used for debugging and assistance when encountering unexpected behavior (And for writing the references and comments.
+   - Tablet/desktop layout, checklist and 404 styles written with help from Claude. Claude. (2026). Claude (Opus 5.5, November 17th version) [Large language model].
+   - Grid: CSS-Tricks, "CSS Grid Layout Guide", https://css-tricks.com/snippets/css/complete-guide-grid/
+   - Counters: MDN, "Using CSS counters", https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters
+   - Header and footer layout modeled on the UMSI website, https://www.si.umich.edu/
+   - Clickable cards: Inclusive Components, "Cards", https://inclusive-components.design/cards/
 */
 
 
@@ -43,7 +49,6 @@ h2 {
   font-weight: 800;
 }
 
-/* short maize bar under every section heading */
 h2::after {
   content: "";
   display: block;
@@ -63,7 +68,6 @@ h4 {
   font-weight: 700;
 }
 
-/* the reset sets font: inherit, so bold/italic need to be added back */
 strong {
   font-weight: 700;
 }
@@ -88,7 +92,6 @@ a:hover {
   color: #2F65A7;
 }
 
-/* focus is not shown by color alone: maize highlight + thick outline */
 a:focus {
   outline: 0.1875rem solid #00274C;
   outline-offset: 0.125rem;
@@ -99,7 +102,7 @@ a:focus {
 
 /* ---------- skip to main content ---------- */
 /* hidden above the page until it receives keyboard focus */
-header > a {
+.skip-link {
   position: absolute;
   top: -10rem;
   left: 1rem;
@@ -110,67 +113,81 @@ header > a {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
 }
 
-header > a:focus {
+.skip-link:focus {
   top: 1rem;
   outline-color: #FFFFFF;
 }
 
 
-/* ---------- header (grid: logo, nav and page title stacked and centered) ---------- */
-/* same order as the HTML, so titles of any length stay centered on the page */
+/* ---------- header ---------- */
 header {
   display: grid;
-  justify-items: center;
   row-gap: 1.25rem;
   padding: 1.25rem 1rem 1.75rem 1rem;
   background-color: #00274C;
   border-bottom: 0.375rem solid #FFCB05;
 }
 
-header img {
-  max-width: 4.5rem;
-}
-
-/* page title band: thin divider above, centered text, maize bar below */
-header h1 {
-  justify-self: stretch;
-  padding-top: 1.25rem;
-  border-top: 0.0625rem solid #2F65A7;
+.brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-self: start;
+  align-items: center;
+  column-gap: 0.8rem;
   color: #FFFFFF;
-  font-size: 1.75rem;
-  line-height: 1.2;
-  text-align: center;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  text-decoration: none;
 }
 
-header h1::after {
-  content: "";
-  display: block;
-  width: 3.5rem;
-  height: 0.25rem;
-  margin: 0.75rem auto 0 auto;
-  border-radius: 0.125rem;
-  background-color: #FFCB05;
+.brand img {
+  width: 3.4rem;
 }
 
-
-/* ---------- navigation (grid: 2 x 2 tiles) ---------- */
-nav {
-  justify-self: stretch;
+.brand-text {
+  display: grid;
+  padding-left: 0.8rem;
+  border-left: 0.0625rem solid #FFFFFF;
 }
 
-nav ul {
+.brand-name1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.brand-name2 {
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand:hover {
+  color: #FFFFFF;
+}
+
+.brand:hover .brand-name1 {
+  text-decoration: underline;
+}
+
+.brand:focus {
+  outline-color: #FFFFFF;
+}
+
+/* ---------- nav ---------- */
+header nav ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
 
-/* each li is a grid so the link stretches to the full tile height */
-nav li {
+header nav li {
   display: grid;
 }
 
-/* each link is also a grid so its text sits in the middle of the tile */
-nav a {
+header nav a {
   display: grid;
   align-items: center;
   min-height: 3rem;
@@ -186,30 +203,53 @@ nav a {
   text-decoration: none;
 }
 
-nav a:hover {
+header nav a:hover {
   background-color: #2F65A7;
   color: #FFFFFF;
 }
 
-/* focused tiles use the hover blue (not maize) so they can't be mistaken for the current page */
-nav a:focus {
-  outline-color: #FFFFFF;
-  background-color: #2F65A7;
-  color: #FFFFFF;
-}
-
-/* current page: maize fill, heavier weight and a thicker white border
-   so it is not shown by color alone */
-nav a.current {
+header nav a.current {
   background-color: #FFCB05;
   border: 0.1875rem solid #FFFFFF;
   color: #00274C;
   font-weight: 800;
 }
 
+header nav a:focus {
+  outline-color: #FFFFFF;
+  background-color: #2F65A7;
+  color: #FFFFFF;
+}
 
-/* ---------- main sections (grid: gutter | content | gutter) ---------- */
-/* text, photos and the video all sit in the middle column */
+
+/* ---------- page title ---------- */
+main section.hero h1 {
+  padding-bottom: 0.75rem;
+  color: #FFFFFF;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+main section.hero h1::after {
+  content: "";
+  display: block;
+  width: 3.4rem;
+  height: 0.3rem;
+  margin: 0.8rem auto 0 auto;
+  border-radius: 0.125rem;
+  background-color: #FFCB05;
+}
+
+main section.hero:not(.split) {
+  text-align: center;
+}
+
+main section.hero h2::after {
+  display: none;
+}
+
+/* ---------- main ---------- */
 main section,
 main aside {
   display: grid;
@@ -223,8 +263,6 @@ main aside > * {
   grid-column: 2;
 }
 
-/* photos and video: a bit narrower than the text, centered, with rounded corners
-   and a frame that matches the header (Michigan Blue with a maize stripe along the bottom) */
 main img,
 main iframe {
   width: 85%;
@@ -234,14 +272,63 @@ main iframe {
   border-radius: 0.75rem;
 }
 
-/* alternate section backgrounds so each section reads as its own band */
-main section:nth-of-type(even) {
-  background-color: #F1F3F6;
+/* ---------- photo hero (first section on each page) ---------- */
+main section.hero {
+  padding: 2.75rem 0;
+  background-color: #00274C;
+  background-position: center;
+  background-size: cover;
+  color: #FFFFFF;
 }
+
+main section.hero h2 {
+  color: #FFFFFF;
+}
+
+main section.hero a {
+  color: #FFCB05;
+}
+
+/* each page gets its own photo (the gradient is the blue layer on top of it) */
+main section.hero-home {
+  background-image: linear-gradient(rgba(0, 39, 76, 0.85), rgba(0, 39, 76, 0.85)), url("../images/project-expo-poster.jpg");
+}
+
+main section.hero-prep {
+  background-image: linear-gradient(rgba(0, 39, 76, 0.85), rgba(0, 39, 76, 0.85)), url("../images/campus-fall-backpack.jpg");
+}
+
+main section.hero-during {
+  background-image: linear-gradient(rgba(0, 39, 76, 0.85), rgba(0, 39, 76, 0.85)), url("../images/dearborn-check-in.jpg");
+}
+
+main section.hero-wrap {
+  background-image: linear-gradient(rgba(0, 39, 76, 0.85), rgba(0, 39, 76, 0.85)), url("../images/detroit-team-worksession.jpg");
+}
+
+main section.hero-404 {
+  background-image: linear-gradient(rgba(0, 39, 76, 0.85), rgba(0, 39, 76, 0.85)), url("../images/asb-museum-collection.jpg");
+}
+
+/* the big 404 number turns maize with a white underline on the blue hero */
+main section.hero .error-code {
+  color: #FFCB05;
+}
+
+main section.hero .error-code span {
+  border-bottom-color: #FFFFFF;
+}
+
+
+/* ---------- pale blue card areas ---------- */
+main section.tinted {
+  background-color: #EDF2F8;
+} 
 
 iframe {
   display: block;
-  height: 45vw; /* about 16:9 at 85% of the content column */
+  height: auto;
+  aspect-ratio: 16 / 9; 
 }
 
 main ul {
@@ -267,14 +354,10 @@ main li:last-child {
 article {
   display: grid;
   row-gap: 0.75rem;
-  padding: 1.25rem 0.75rem;
+  padding: 1.5rem 1.25rem;
   background-color: #FFFFFF;
-  border: 0.0625rem solid #989C97;
-  border-left: 0.375rem solid #FFCB05;
-  border-radius: 0.375rem;
 }
 
-/* sub-steps inside a card (h4 + text) */
 article h4 {
   margin-top: 0.5rem;
 }
@@ -288,12 +371,10 @@ article li p {
   margin-bottom: 0.5rem;
 }
 
-/* program cards on the home page: the heading is the link */
 article h3 a {
   color: #00274C;
 }
 
-/* "Guidance for Every Stage" call-to-action buttons */
 article > a {
   justify-self: start;
   padding: 0.75rem 1.25rem;
@@ -311,7 +392,6 @@ article > a:hover {
 
 
 /* ---------- resource table (During page) ---------- */
-/* small type and tight cells so all 3 columns fit a 360px-wide phone without sideways scrolling */
 table {
   width: 100%;
   font-size: 0.8125rem;
@@ -342,85 +422,757 @@ tbody tr:nth-child(even) {
 }
 
 
-/* ---------- newsletter call-out (Home page aside) ---------- */
-main aside {
-  background-color: #00274C;
-  color: #FFFFFF;
+/* ---------- photo call-out bands (end of every page) ---------- */
+main aside,
+main section.cta {
+  background-color: #F4F6F9;
+  background-position: center;
+  background-size: cover;
+  color: #131516;
 }
 
-main aside h2 {
-  color: #FFFFFF;
+main aside h2,
+main section.cta h2 {
+  color: #00274C;
 }
 
-main aside a {
-  color: #FFCB05;
+main aside a,
+main section.cta a {
+  color: #00274C;
 }
 
-main aside div a {
+main aside p a:hover,
+main section.cta p a:hover {
+  color: #00274C;
+  text-decoration-thickness: 0.15rem;
+}
+
+main aside div a,
+main section.cta div a {
   display: inline-block;
   padding: 0.75rem 1.25rem;
   border-radius: 0.375rem;
-  background-color: #FFCB05;
-  color: #00274C;
+  background-color: #00274C;
+  color: #FFFFFF;
   text-decoration: none;
 }
 
-main aside a:hover {
-  color: #FFFFFF;
-}
-
-main aside div a:hover {
-  background-color: #FFFFFF;
+main aside div a:hover,
+main section.cta div a:hover {
+  background-color: #FFCB05;
   color: #00274C;
   text-decoration: underline;
 }
 
-main aside a:focus {
-  outline-color: #FFFFFF;
+main .band-home {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("../images/wolverine-village-dining.jpg");
+}
+
+main .band-prep {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("../images/design-jam-collaboration.jpg");
+}
+
+main .band-during {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("../images/asb-museum-research.jpg");
+}
+
+main .band-wrap {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("../images/fall-campus-diag.jpg");
+}
+
+main .band-404 {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("../images/wolverine-village-dining.jpg");
 }
 
 
 /* ---------- footer ---------- */
 footer {
   display: grid;
-  row-gap: 0.75rem;
-  justify-items: center;
-  padding: 2rem 1rem;
-  background-color: #131516;
+  row-gap: 1.8rem;
+  padding: 2.6rem 1.1rem 1.6rem 1.1rem;
+  background-color: #00274C;
   border-top: 0.375rem solid #FFCB05;
   color: #FFFFFF;
   font-size: 0.9375rem;
-  text-align: center;
+}
+
+.footer-logo {
+  width: 6.2rem;
 }
 
 footer address {
+  display: grid;
+  row-gap: 0.125rem;
   font-style: normal;
 }
 
-/* bigger tap area for the footer links */
+footer address strong {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+}
+
+footer address a {
+  justify-self: start;
+  margin-top: 0.55rem;
+}
+
 footer a {
-  display: inline-block;
-  padding: 0.5rem 0;
   color: #FFCB05;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 footer a:hover {
   color: #FFFFFF;
+  text-decoration: underline;
 }
 
 footer a:focus {
   outline-color: #FFFFFF;
 }
 
-footer p:last-child {
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.1rem;
+}
+
+.footer-links a {
+  display: block;
+  padding: 0.55rem 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.footer-bottom {
+  display: grid;
+  row-gap: 0.55rem;
+  padding-top: 1.3rem;
+  border-top: 0.0625rem solid #2F65A7;
   font-size: 0.875rem;
+}
+
+.footer-bottom a {
+  justify-self: start;
+}
+
+
+/* ---------- split sections and cards ---------- */
+.split > div {
+  display: grid;
+  row-gap: 1.1rem;
+  align-content: start;
+}
+
+article.split > div {
+  row-gap: 0.8rem;
+}
+
+
+/* ---------- hidden attribute ---------- */
+[hidden] {
+  display: none;
+}
+
+
+/* ---------- card grids ---------- */
+.card-grid {
+  display: grid;
+  row-gap: 1.1rem;
+}
+
+.card-grid article {
+  align-content: start;
+}
+
+/* stage cards */
+.stage-cards article {
+  grid-template-rows: auto 1fr auto;
+}
+
+/* program cards */
+.program-cards article {
+  position: relative;
+}
+
+.program-cards h3 a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.stage-cards article:hover,
+.program-cards article:hover {
+  box-shadow: 0 0.55rem 1.3rem rgba(0, 4, 71, 0.18);
+}
+
+.program-cards article:focus-within {
+  outline: 0.1875rem solid #00294f;
+  outline-offset: 0.125rem;
+}
+
+
+/* ---------- numbered steps (Prep page) ---------- */
+ol.steps {
+  display: grid;
+  row-gap: 1.8rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+ol.steps > li {
+  display: grid;
+  row-gap: 0.55rem;
+  align-content: start;
+  margin-bottom: 0;
+  counter-increment: step;
+}
+
+ol.steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background-color: #FFCB05;
+  color: #00274C;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 800;
+}
+
+
+/* ---------- objective groups (Wrap-Up page) ---------- */
+.objectives > div {
+  display: grid;
+  row-gap: 0.8rem;
+  align-content: start;
+  padding-top: 0.8rem;
+  border-top: 0.3rem solid #FFCB05;
+}
+
+.objectives h4 {
+  margin-top: 0;
+}
+
+
+/* ---------- saved checklist (Prep page) ---------- */
+.checklist {
+  display: grid;
+  row-gap: 1.1rem;
+}
+
+.checklist legend {
+  margin-bottom: 0.8rem;
+  color: #00274C;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+ol.checklist-items {
+  display: grid;
+  row-gap: 0.55rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+ol.checklist-items li {
+  margin-bottom: 0;
+}
+
+.checklist-items label {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  column-gap: 0.8rem;
+  align-items: start;
+  padding: 0.8rem;
+  background-color: #F1F3F6;
+  cursor: pointer;
+}
+
+.checklist-items label:hover {
+  background-color: #E3E8EF;
+}
+
+.checklist-items input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.3rem 0 0 0;
+  accent-color: #00274C;
+  cursor: pointer;
+}
+
+.checklist-items input:focus {
+  outline: 0.1875rem solid #00274C;
+  outline-offset: 0.125rem;
+}
+
+/* finished steps */
+.checklist-items input:checked + span strong {
+  text-decoration: line-through;
+  text-decoration-color: #2F65A7;
+  text-decoration-thickness: 0.125rem;
+}
+
+.checklist-progress {
+  display: grid;
+  row-gap: 0.55rem;
+  padding: 1.1rem;
+  background-color: #F1F3F6;
+}
+
+.checklist-progress label {
+  color: #00274C;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.checklist progress {
+  width: 100%;
+  height: 1.1rem;
+  accent-color: #00274C;
+}
+
+.checklist-status {
+  font-weight: 700;
+}
+
+.checklist.is-complete .checklist-progress {
+  background-color: #FFCB05;
+}
+
+.checklist-reset {
+  justify-self: start;
+  padding: 0.6rem 1.1rem;
+  border: 0.125rem solid #00274C;
+  border-radius: 0.4rem;
+  background-color: #FFFFFF;
+  color: #00274C;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checklist-reset:hover {
+  background-color: #00274C;
+  color: #FFFFFF;
+}
+
+.checklist-reset:focus {
+  outline: 0.1875rem solid #00274C;
+  outline-offset: 0.125rem;
+  background-color: #FFCB05;
+  color: #00274C;
+}
+
+
+/* ---------- 404 page ---------- */
+.error-code {
+  color: #00274C;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-size: 5.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.error-code span {
+  border-bottom: 0.55rem solid #FFCB05;
 }
 
 
 /* ---------- accessibility media query ---------- */
-/* turn off smooth scrolling (used by the skip link) for people who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+
+/* =====================================================================
+   TABLET (48rem = 768px and up)
+   ===================================================================== */
+@media all and (min-width: 48rem) {
+
+  body {
+    font-size: 1.15rem;
+  }
+
+  h2 {
+    font-size: 1.9rem;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 72rem) minmax(1rem, 1fr);
+    column-gap: 2rem;
+    row-gap: 1.1rem;
+    padding: 1.6rem 0 1.1rem 0;
+  }
+
+  header > * {
+    grid-column: 2;
+  }
+
+  .brand {
+    column-gap: 1.1rem;
+  }
+
+  .brand img {
+    width: 4.4rem;
+  }
+
+  .brand-text {
+    padding-left: 1.1rem;
+  }
+
+  .brand-name1 {
+    font-size: 1.9rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-name2 {
+    font-size: 0.85rem;
+  }
+
+  header nav {
+    padding-top: 0.55rem;
+    border-top: 0.0625rem solid #2F65A7;
+  }
+
+  header nav ul {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    column-gap: 1.6rem;
+  }
+
+  header nav a {
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 0.3rem solid transparent;
+    border-radius: 0;
+    font-size: 1.05rem;
+    text-align: left;
+  }
+
+  header nav a:hover {
+    background-color: transparent;
+    border-bottom-color: #FFFFFF;
+  }
+
+  header nav a.current {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 0.3rem solid #FFCB05;
+    color: #FFCB05;
+  }
+
+  header nav a:focus {
+    background-color: #FFCB05;
+    color: #00274C;
+    outline-color: #FFFFFF;
+  }
+
+  main section.hero h1 {
+    padding-bottom: 1rem;
+    font-size: 2.3rem;
+  }
+
+  main section.hero:not(.split) > p {
+    justify-self: center;
+  }
+
+  /* ---------- sections ---------- */
+  main section,
+  main aside {
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 35rem) minmax(0, 35rem) minmax(1rem, 1fr);
+    column-gap: 2rem;
+    row-gap: 1.3rem;
+    padding: 3.1rem 0;
+  }
+
+  main section > *,
+  main aside > * {
+    grid-column: 2 / 4;
+  }
+
+  main section.hero {
+    padding: 3.75rem 0;
+  }
+
+  main section > p {
+    max-width: 47rem;
+  }
+
+  main section.split > div {
+    grid-column: 2;
+  }
+
+  main section.split > img,
+  main section.split > iframe {
+    grid-column: 3;
+    width: 100%;
+    align-self: start;
+  }
+
+  /* text-pair: two paragraphs next to each other */
+  main section.text-pair > p:first-of-type {
+    grid-column: 2;
+  }
+
+  main section.text-pair > p:last-of-type {
+    grid-column: 3;
+  }
+
+  main aside > h2,
+  main aside > p,
+  main section.cta > h2,
+  main section.cta > p {
+    grid-column: 2;
+  }
+
+  main aside > div,
+  main section.cta > div {
+    grid-column: 3;
+    align-self: center;
+    justify-self: end;
+  }
+
+  /* ---------- cards ---------- */
+  article {
+    padding: 2rem;
+  }
+
+  article > p {
+    max-width: 47rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.3rem;
+  }
+
+  .card-grid > :last-child:nth-child(odd),
+  .card-grid > .full-width {
+    grid-column: 1 / -1;
+  }
+
+  article.split {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.1rem;
+  }
+
+  article.split > img {
+    width: 100%;
+    align-self: center;
+  }
+
+  ul.resource-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ul.resource-list li {
+    margin-bottom: 0;
+    padding: 1.1rem;
+    background-color: #F1F3F6;
+  }
+
+  /* ---------- resource table ---------- */
+  table {
+    font-size: 1.1rem;
+  }
+
+  th,
+  td {
+    padding: 0.8rem 1.1rem;
+  }
+
+  /* ---------- 404 ---------- */
+  .error-hero > .error-code {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    font-size: 9.5rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 8rem) minmax(0, 26rem) minmax(0, 34rem) minmax(1rem, 1fr);
+    column-gap: 2rem;
+    row-gap: 2.1rem;
+    padding: 3.1rem 0 2.1rem 0;
+  }
+
+  .footer-logo {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  footer address {
+    grid-column: 3;
+    align-self: start;
+  }
+
+  .footer-links {
+    grid-column: 4;
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .footer-links li {
+    padding: 0 1.6rem;
+    border-left: 0.0625rem solid #2F65A7;
+  }
+
+  .footer-bottom {
+    grid-column: 2 / 5;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    column-gap: 1.3rem;
+  }
+
+  .footer-bottom a {
+    padding-left: 1.3rem;
+    border-left: 0.0625rem solid #FFFFFF;
+  }
+}
+
+
+/* =====================================================================
+   DESKTOP (64rem = 1024px and up)
+   ===================================================================== */
+@media all and (min-width: 64rem) {
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  main section.hero h1 {
+    padding-bottom: 1.25rem;
+    font-size: 2.8rem;
+  }
+
+  header {
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 24rem) minmax(0, 46rem) minmax(1rem, 1fr);
+    padding: 1.3rem 0;
+  }
+
+  .brand {
+    grid-column: 2;
+  }
+
+  .brand img {
+    width: 3.8rem;
+  }
+
+  .brand-name1 {
+    font-size: 1.4rem;
+  }
+
+  .brand-name2 {
+    font-size: 0.7rem;
+  }
+
+  header nav {
+    grid-column: 3;
+    align-self: center;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  header nav a {
+    font-size: 1.1rem;
+  }
+
+
+  main section,
+  main aside {
+    padding: 4.2rem 0;
+  }
+
+  main section.hero {
+    padding: 5rem 0;
+  }
+
+  main > section:first-of-type > p {
+    font-size: 1.3rem;
+  }
+
+/* stage and program cards: three across.
+   "thirds" is a modifier class on .card-grid, the same idea as the grid--3col modifier in
+   University of Oregon, "Grid | UO Web Design Framework Documentation",
+   https://pages.uoregon.edu/digital/uowdf/documentation/components/grid/
+   and BEM modifiers: "CSS / Methodology / BEM", https://en.bem.info/methodology/css/ */
+
+  .card-grid.thirds {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-grid.thirds > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  ol.steps,
+  .objectives {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2.1rem;
+  }
+
+  .objectives > h3 {
+    grid-column: 1 / -1;
+  }
+
+  ul.resource-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* featured resources card (Prep, During, Wrap): the heading sits in a narrow left column
+     and the resources fill a wide right column, so this card stands out by its shape */
+  article.featured {
+    grid-template-columns: 14rem 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  article.featured h3 {
+    font-size: 1.5rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .error-hero > .error-code {
+    font-size: 11.5rem;
+  }
+}
+
+/* cards lift slightly on hover, only on large screens and only if motion is OK.
+   Lift: MDN, "translateY() CSS function",
+   https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/translateY
+   Smooth movement: MDN, "Using CSS transitions",
+   https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions
+   Motion only when the user hasn't asked to reduce it: W3C, "C39: Using the CSS
+   prefers-reduced-motion query to prevent motion", https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html */
+@media all and (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .stage-cards article,
+  .program-cards article {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .stage-cards article:hover,
+  .program-cards article:hover {
+    transform: translateY(-0.3rem);
   }
 }
